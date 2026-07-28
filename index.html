@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAULT — Certificación digital de activos personales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#1C1C26;
+    --navy:#2D2D3A;
+    --navy-soft:#3A3A4A;
+    --orange:#FF6B35;
+    --green:#3FB68B;
+    --steel:#C9CDD6;
+    --cream:#F5F4F1;
+    --white:#FFFFFF;
+    --ink:#16161E;
+
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  section{padding:100px 8vw; scroll-margin-top:84px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--orange);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;
+    background:var(--orange);
+    display:inline-block;
+  }
+  h1,h2,h3{font-family:var(--font-display); font-weight:600; letter-spacing:-0.01em;}
+  h2{font-size:clamp(28px,3.4vw,42px); color:var(--navy);}
+  .lede{max-width:620px; color:#54545F; font-size:17px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 8vw;
+    background:rgba(28,28,38,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(201,205,214,0.12);
+  }
+  .brand{
+    font-family:var(--font-display); font-weight:700; font-size:19px;
+    color:var(--white); letter-spacing:0.02em;
+    display:flex; align-items:center; gap:9px;
+  }
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);}
+  nav ul{list-style:none; display:flex; gap:34px;}
+  nav a{
+    font-family:var(--font-mono); font-size:12.5px; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--steel);
+    transition:color .2s;
+  }
+  nav a:hover{color:var(--orange);}
+
+  .nav-toggle{
+    display:none;
+    width:34px; height:26px; position:relative;
+    background:none; border:none; cursor:pointer; z-index:110;
+  }
+  .nav-toggle span{
+    position:absolute; left:0; width:100%; height:2px; background:var(--white);
+    transition:transform .25s, opacity .25s;
+  }
+  .nav-toggle span:nth-child(1){top:0;}
+  .nav-toggle span:nth-child(2){top:12px;}
+  .nav-toggle span:nth-child(3){top:24px;}
+  .nav-toggle.open span:nth-child(1){transform:translateY(12px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-12px) rotate(-45deg);}
+
+  .mobile-menu{
+    display:none;
+    position:fixed; inset:0; top:0; z-index:105;
+    background:var(--navy-deep);
+    flex-direction:column; align-items:flex-start;
+    justify-content:center; gap:8px;
+    padding:0 8vw;
+    transform:translateY(-100%);
+    transition:transform .3s ease;
+  }
+  .mobile-menu.open{transform:translateY(0); display:flex;}
+  .mobile-menu a{
+    font-family:var(--font-display); font-size:28px; color:var(--white);
+    padding:16px 0; border-bottom:1px solid rgba(201,205,214,0.12); width:100%;
+  }
+  .mobile-menu a span{
+    font-family:var(--font-mono); font-size:12px; color:var(--orange); margin-right:14px;
+  }
+
+  /* ---------- HERO / INTRO ---------- */
+  .hero{
+    background:radial-gradient(circle at 78% 20%, #34344450 0%, transparent 45%), var(--navy-deep);
+    color:var(--white);
+    padding:170px 8vw 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-intro-en{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--steel);
+    max-width:640px;
+    line-height:1.7;
+    border-left:2px solid var(--orange);
+    padding-left:18px;
+    margin-bottom:56px;
+  }
+  .hero-intro-en b{color:var(--white); font-weight:500;}
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(38px,5vw,64px);
+    line-height:1.05;
+    color:var(--white);
+    margin-bottom:24px;
+  }
+  .hero h1 span{color:var(--orange);}
+  .hero p.lede{color:var(--steel); font-size:18px; max-width:520px;}
+  .hero-ctas{display:flex; gap:16px; margin-top:38px;}
+  .btn{
+    font-family:var(--font-mono); font-size:13px; letter-spacing:.04em;
+    padding:14px 26px; border-radius:2px; cursor:pointer;
+    display:inline-block; transition:transform .15s, background .2s;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--orange); color:var(--navy-deep); font-weight:600;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border-color:rgba(201,205,214,0.35); color:var(--steel);}
+  .btn-ghost:hover{border-color:var(--orange); color:var(--orange);}
+
+  /* Vault dial signature graphic */
+  .dial-wrap{position:relative; display:flex; align-items:center; justify-content:center;}
+  .dial{
+    width:min(360px,80%); aspect-ratio:1/1; border-radius:50%;
+    border:1px solid rgba(201,205,214,0.25);
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    background:conic-gradient(from 0deg, #2D2D3A, #3A3A4A 40%, #2D2D3A 60%, #2D2D3A);
+    box-shadow: inset 0 0 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,205,214,0.08);
+  }
+  .dial::before{
+    content:"";
+    position:absolute; inset:14px;
+    border-radius:50%;
+    border:1px solid rgba(201,205,214,0.18);
+  }
+  .dial-ticks{position:absolute; inset:0; animation:spin 40s linear infinite;}
+  .dial-ticks i{
+    position:absolute; left:50%; top:6px; width:1px; height:12px;
+    background:rgba(201,205,214,0.4); transform-origin:50% 174px;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .dial-core{
+    width:38%; aspect-ratio:1/1; border-radius:50%;
+    background:var(--navy-deep);
+    border:1px solid rgba(255,107,53,0.5);
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+  }
+  .dial-core .serial{
+    font-family:var(--font-mono); font-size:10px; color:var(--orange); letter-spacing:.1em;
+  }
+  .dial-core .verified{
+    font-family:var(--font-display); font-size:13px; color:var(--white); margin-top:4px;
+  }
+
+  /* ---------- TEAM ---------- */
+  #team{background:var(--cream);}
+  .team-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:56px;
+  }
+  .team-card{
+    background:var(--navy); color:var(--white);
+    border-radius:6px; padding:30px 26px 26px;
+    position:relative; overflow:hidden;
+    border:1px solid rgba(201,205,214,0.1);
+    transition:transform .25s, box-shadow .25s;
+  }
+  .team-card:hover{transform:translateY(-6px); box-shadow:0 18px 40px rgba(45,45,58,0.25);}
+  .team-card .tag-strip{
+    font-family:var(--font-mono); font-size:10.5px; color:var(--steel);
+    display:flex; justify-content:space-between; letter-spacing:.06em;
+    border-bottom:1px dashed rgba(201,205,214,0.25);
+    padding-bottom:12px; margin-bottom:20px;
+  }
+  .team-card .tag-strip .id{color:var(--orange);}
+  .avatar-ring{
+    width:56px; height:56px; border-radius:50%;
+    background:var(--navy-soft);
+    border:1px solid var(--orange);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-size:19px; color:var(--orange);
+    margin-bottom:18px;
+  }
+  .team-card h3{font-size:19px; color:var(--white); margin-bottom:4px;}
+  .team-card .role{
+    font-family:var(--font-mono); font-size:11.5px; color:var(--green);
+    text-transform:uppercase; letter-spacing:.06em; margin-bottom:14px;
+  }
+  .team-card p{font-size:14px; color:var(--steel);}
+
+  /* ---------- PRODUCT ---------- */
+  #product{background:var(--navy-deep); color:var(--white);}
+  #product .eyebrow{color:var(--orange);}
+  #product .lede{color:var(--steel);}
+  .feature-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    margin-top:56px; background:rgba(201,205,214,0.14);
+    border:1px solid rgba(201,205,214,0.14);
+  }
+  .feature{
+    background:var(--navy-deep); padding:34px 28px;
+  }
+  .feature .num{font-family:var(--font-mono); font-size:11px; color:var(--orange); margin-bottom:16px; display:block;}
+  .feature h3{color:var(--white); font-size:18px; margin-bottom:10px;}
+  .feature p{color:var(--steel); font-size:14px;}
+
+  /* ---------- HOW IT WORKS ---------- */
+  #how{background:var(--cream);}
+  .steps{margin-top:60px; position:relative;}
+  .step{
+    display:grid; grid-template-columns:80px 1fr; gap:28px;
+    padding:30px 0; border-top:1px solid rgba(45,45,58,0.14);
+  }
+  .step:last-child{border-bottom:1px solid rgba(45,45,58,0.14);}
+  .step .step-num{
+    font-family:var(--font-display); font-size:34px; color:var(--navy);
+    opacity:.28;
+  }
+  .step h3{color:var(--navy); font-size:19px; margin-bottom:8px;}
+  .step p{color:#54545F; font-size:15px; max-width:600px;}
+  .step .chip{
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:.06em;
+    color:var(--green); text-transform:uppercase; margin-top:10px; display:inline-block;
+  }
+
+  /* ---------- COVERAGE ---------- */
+  #coverage{background:var(--navy); color:var(--white);}
+  #coverage .eyebrow{color:var(--orange);}
+  .coverage-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-top:50px; align-items:center;
+  }
+  .coverage-list{list-style:none;}
+  .coverage-list li{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:16px 0; border-bottom:1px solid rgba(201,205,214,0.15);
+    font-family:var(--font-mono); font-size:13px; color:var(--steel);
+  }
+  .coverage-list li b{
+    font-family:var(--font-body); font-weight:600; color:var(--white); font-size:16px;
+  }
+  .coverage-list li span.status{color:var(--green); text-transform:uppercase; letter-spacing:.05em;}
+  .coverage-list li span.status.soon{color:var(--orange);}
+  .map-plate{
+    border:1px solid rgba(201,205,214,0.2); border-radius:6px;
+    padding:40px; text-align:center; background:rgba(255,255,255,0.02);
+  }
+  .map-plate .big{font-family:var(--font-display); font-size:52px; color:var(--orange);}
+  .map-plate .small{font-family:var(--font-mono); font-size:12px; color:var(--steel); margin-top:10px; letter-spacing:.06em;}
+
+  /* ---------- CONTACT ---------- */
+  #contact{background:var(--cream);}
+  .contact-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-top:50px;
+  }
+  .contact-info .row{margin-bottom:26px;}
+  .contact-info .label{
+    font-family:var(--font-mono); font-size:11px; text-transform:uppercase;
+    letter-spacing:.08em; color:var(--orange); margin-bottom:6px;
+  }
+  .contact-info .val{font-size:16px; color:var(--navy); font-weight:500;}
+  form{display:flex; flex-direction:column; gap:16px;}
+  input, textarea{
+    background:var(--white); border:1px solid rgba(45,45,58,0.2);
+    padding:14px 16px; font-family:var(--font-body); font-size:14px;
+    border-radius:3px; color:var(--ink);
+  }
+  input:focus, textarea:focus{outline:2px solid var(--orange); outline-offset:1px;}
+  textarea{resize:vertical; min-height:110px;}
+  form .btn-primary{align-self:flex-start; border:none; cursor:pointer;}
+
+  footer{
+    background:var(--navy-deep); color:var(--steel);
+    padding:36px 8vw; display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--font-mono); font-size:12px;
+  }
+
+  @media (max-width:860px){
+    section{padding:70px 6vw;}
+    header{padding:18px 6vw;}
+    nav ul{display:none;}
+    .nav-toggle{display:block;}
+    .hero-grid, .coverage-grid, .contact-grid{grid-template-columns:1fr;}
+    .team-grid{grid-template-columns:1fr;}
+    .feature-grid{grid-template-columns:1fr;}
+    footer{flex-direction:column; gap:10px; text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="dot"></span>VAULT</div>
+  <nav>
+    <ul>
+      <li><a href="#team">Equipo</a></li>
+      <li><a href="#product">Producto</a></li>
+      <li><a href="#how">Cómo funciona</a></li>
+      <li><a href="#coverage">Cobertura</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#team"><span>01</span>Equipo</a>
+  <a href="#product"><span>02</span>Producto</a>
+  <a href="#how"><span>03</span>Cómo funciona</a>
+  <a href="#coverage"><span>04</span>Cobertura</a>
+  <a href="#contact"><span>05</span>Contacto</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <p class="hero-intro-en">
+    <b>Team introduction —</b> We are the developers behind VAULT: a joint academic project built by
+    <b>Daniel Eduardo López Díaz</b>, <b>Fernando Manuel Mijangos Rodríguez</b>, and
+    <b>Miguel Ángel Alavazárez Hernández</b>, students of software engineering designing a platform to
+    document, certify, and trade personal valuable assets with confidence.
+  </p>
+
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Certificación digital de activos</div>
+      <h1>El registro definitivo de tus <span>artículos de valor</span></h1>
+      <p class="lede">Vault centraliza el ciclo de vida completo de sneakers, relojes, accesorios y colecciones: inventario, mantenimiento, verificación y compraventa en un solo lugar.</p>
+      <div class="hero-ctas">
+        <a href="#product" class="btn btn-primary">Ver producto</a>
+        <a href="#contact" class="btn btn-ghost">Contactar equipo</a>
+      </div>
+    </div>
+    <div class="dial-wrap">
+      <div class="dial">
+        <div class="dial-ticks" id="dialTicks"></div>
+        <div class="dial-core">
+          <div>
+            <div class="serial">VLT-0001-CERT</div>
+            <div class="verified">Autenticidad verificada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="eyebrow" style="color:var(--orange)">Equipo</div>
+  <h2>Tres perfiles, un mismo estándar</h2>
+  <p class="lede">Diseñamos y construimos Vault con arquitectura limpia, sin código hardcodeado y con una responsabilidad clara por función.</p>
+
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="tag-strip"><span>MIEMBRO</span><span class="id">#001</span></div>
+      <div class="avatar-ring">DL</div>
+      <h3>Daniel Eduardo López Díaz</h3>
+      <div class="role">Product &amp; Frontend</div>
+      <p>Arquitectura Flutter, Clean Architecture, diseño de experiencia y sistema de diseño de la app.</p>
+    </div>
+    <div class="team-card">
+      <div class="tag-strip"><span>MIEMBRO</span><span class="id">#002</span></div>
+      <div class="avatar-ring">FM</div>
+      <h3>Fernando Manuel Mijangos Rodríguez</h3>
+      <div class="role">Backend &amp; Infraestructura</div>
+      <p>Microservicios en Go/FastAPI, base de datos, autenticación y despliegue de servicios.</p>
+    </div>
+    <div class="team-card">
+      <div class="tag-strip"><span>MIEMBRO</span><span class="id">#003</span></div>
+      <div class="avatar-ring">MA</div>
+      <h3>Miguel Ángel Alavazárez Hernández</h3>
+      <div class="role">Datos &amp; Inteligencia</div>
+      <p>Procesamiento de lenguaje natural, minería de datos y modelos de recomendación.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section id="product">
+  <div class="eyebrow">Producto</div>
+  <h2 style="color:var(--white)">Todo el ciclo de vida de tu activo</h2>
+  <p class="lede">Desde el registro inicial hasta la certificación y venta, Vault documenta cada etapa con trazabilidad completa.</p>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <span class="num">01</span>
+      <h3>Inventario personal</h3>
+      <p>Registra fotografías, características, procedencia y condición de cada artículo.</p>
+    </div>
+    <div class="feature">
+      <span class="num">02</span>
+      <h3>Historial de mantenimiento</h3>
+      <p>Consulta y agrega servicios de restauración con evidencia y fechas.</p>
+    </div>
+    <div class="feature">
+      <span class="num">03</span>
+      <h3>Certificación digital</h3>
+      <p>Genera certificados verificables sobre autenticidad y propiedad.</p>
+    </div>
+    <div class="feature">
+      <span class="num">04</span>
+      <h3>Comunidad y especialistas</h3>
+      <p>Publica, comenta y encuentra restauradores confiables cerca de ti.</p>
+    </div>
+    <div class="feature">
+      <span class="num">05</span>
+      <h3>Marketplace seguro</h3>
+      <p>Compra, vende o intercambia activos con chat cifrado extremo a extremo.</p>
+    </div>
+    <div class="feature">
+      <span class="num">06</span>
+      <h3>Estadísticas de colección</h3>
+      <p>Visualiza el valor total y la composición de tu colección en tiempo real.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="eyebrow">Cómo funciona</div>
+  <h2>De tu clóset a tu colección certificada</h2>
+  <p class="lede">Un flujo simple que convierte un objeto físico en un activo documentado y verificable.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div>
+        <h3>Registra tu activo</h3>
+        <p>Agrega fotos, marca, categoría, tamaño y estado de conservación en minutos.</p>
+        <span class="chip">Perfil de usuario general</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div>
+        <h3>Documenta su cuidado</h3>
+        <p>Registra cada servicio de mantenimiento o restauración con su especialista y evidencia.</p>
+        <span class="chip">Historial verificable</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div>
+        <h3>Certifica su autenticidad</h3>
+        <p>Solicita la certificación digital que respalda propiedad y procedencia del activo.</p>
+        <span class="chip">Registro inmutable</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div>
+        <h3>Publica o intercambia</h3>
+        <p>Ponlo a la venta, publícalo en comunidad o negocia un intercambio con chat cifrado.</p>
+        <span class="chip">Marketplace activo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section id="coverage">
+  <div class="eyebrow">Cobertura</div>
+  <h2 style="color:var(--white)">Un proyecto que nace en Chiapas</h2>
+  <p class="lede" style="color:var(--steel)">Vault inicia como proyecto académico de la Universidad Politécnica de Chiapas, con visión de expansión regional.</p>
+
+  <div class="coverage-grid">
+    <ul class="coverage-list">
+      <li><b>Tuxtla Gutiérrez, Chiapas</b><span class="status">Activo</span></li>
+      <li><b>Sureste de México</b><span class="status soon">Próximamente</span></li>
+      <li><b>Ciudad de México</b><span class="status soon">Próximamente</span></li>
+      <li><b>Centroamérica</b><span class="status soon">En evaluación</span></li>
+    </ul>
+    <div class="map-plate">
+      <div class="big">UPChiapas</div>
+      <div class="small">SEDE DE ORIGEN · PROYECTO ACADÉMICO INTEGRADOR</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="eyebrow" style="color:var(--orange)">Contacto</div>
+  <h2>Hablemos de tu colección</h2>
+  <p class="lede">Escríbenos si eres coleccionista, restaurador o quieres colaborar con el proyecto.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="row">
+        <div class="label">Correo</div>
+        <div class="val">contacto@vault-app.mx</div>
+      </div>
+      <div class="row">
+        <div class="label">Ubicación</div>
+        <div class="val">Universidad Politécnica de Chiapas, Tuxtla Gutiérrez</div>
+      </div>
+      <div class="row">
+        <div class="label">Equipo</div>
+        <div class="val">Daniel Eduardo López Díaz · Fernando Manuel Mijangos Rodríguez · Miguel Ángel Alavazárez Hernández</div>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault();">
+      <input type="text" placeholder="Nombre" required>
+      <input type="email" placeholder="Correo electrónico" required>
+      <textarea placeholder="Cuéntanos en qué podemos ayudarte"></textarea>
+      <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 VAULT — Proyecto académico UPChiapas</div>
+  <div>Expresión Oral y Escrita II</div>
+</footer>
+
+<script>
+  // mobile menu toggle
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // build tick marks for vault dial
+  const ticks = document.getElementById('dialTicks');
+  const total = 48;
+  for(let i=0;i<total;i++){
+    const t = document.createElement('i');
+    t.style.transform = `rotate(${(360/total)*i}deg)`;
+    ticks.appendChild(t);
+  }
+</script>
+
+</body>
+</html>
